@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --body-color: #2a2645;
+  --body-dark: #1e1a35;
+  --body-light: #35305a;
+  --screen-bg: #c8d8b0;
+  --screen-text: #1a2a0a;
+  --screen-shadow: #8fa870;
+  --btn-digit: #3d3860;
+  --btn-digit-face: #4a4575;
+  --btn-op: #5a3060;
+  --btn-op-face: #6e3a75;
+  --btn-clear: #8b1a1a;
+  --btn-clear-face: #b02020;
+  --btn-equals: #8b1a1a;
+  --btn-equals-face: #b02020;
+  --btn-special: #3d3860;
+  --btn-special-face: #4a4575;
+  --accent-red: #e05050;
+  --accent-blue: #5090e0;
+  --text-light: #d0c8f0;
+}
+
+body {
+  background: linear-gradient(135deg, #0d0b1a 0%, #1a1530 50%, #0d0b1a 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', monospace;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(80,50,120,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(50,80,150,0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.calculator {
+  background: linear-gradient(170deg, var(--body-light) 0%, var(--body-color) 30%, var(--body-dark) 100%);
+  border-radius: 12px 12px 24px 24px;
+  padding: 20px 18px 28px;
+  width: 280px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 2px 4px rgba(0,0,0,0.6),
+    0 8px 32px rgba(0,0,0,0.8),
+    0 24px 64px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  position: relative;
+}
+
+.calculator::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+.calc-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.brand-name {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--text-light);
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(180,160,255,0.4);
+}
+
+.brand-model {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(200,190,240,0.6);
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.display-wrapper {
+  background: linear-gradient(180deg, #b8c8a0 0%, #c8d8b0 40%, #d0e0b8 100%);
+  border-radius: 4px;
+  padding: 3px;
+  margin-bottom: 16px;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.4),
+    inset 0 0 0 1px rgba(0,0,0,0.3),
+    0 1px 0 rgba(255,255,255,0.1);
+}
+
+.display-inner {
+  background: linear-gradient(180deg, #b0ca98 0%, #c0d8a8 60%);
+  border-radius: 2px;
+  padding: 8px 12px 10px;
+  min-height: 62px;
+  position: relative;
+}
+
+.display-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 7px;
+  color: var(--accent-red);
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  opacity: 0.8;
+}
+
+.display-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 28px;
+  color: var(--screen-text);
+  text-align: right;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  line-height: 1;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  word-break: break-all;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-btn {
+  border: none;
+  border-radius: 4px;
+  height: 44px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: transform 80ms, filter 80ms;
+  outline: none;
+  user-select: none;
+}
+
+.calc-btn:active {
+  transform: translateY(2px);
+  filter: brightness(0.85);
+}
+
+.calc-btn--digit {
+  background: linear-gradient(180deg, #5a558a 0%, var(--btn-digit) 50%, #252045 100%);
+  color: #e0daf8;
+  box-shadow:
+    0 3px 0 #181530,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.calc-btn--op {
+  background: linear-gradient(180deg, #7a4090 0%, var(--btn-op) 50%, #3a1845 100%);
+  color: #f0d8ff;
+  box-shadow:
+    0 3px 0 #200e30,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.calc-btn--clear {
+  background: linear-gradient(180deg, #c04040 0%, var(--btn-clear) 50%, #4a0a0a 100%);
+  color: #ffe0e0;
+  box-shadow:
+    0 3px 0 #300505,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.calc-btn--equals {
+  background: linear-gradient(180deg, #c04040 0%, var(--btn-equals) 50%, #4a0a0a 100%);
+  color: #ffe0e0;
+  box-shadow:
+    0 3px 0 #300505,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.calc-btn--special {
+  background: linear-gradient(180deg, #5a558a 0%, var(--btn-special) 50%, #252045 100%);
+  color: #a0c8ff;
+  font-size: 11px;
+  box-shadow:
+    0 3px 0 #181530,
+    0 4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Hover and focus styles for buttons */
+.calc-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+.calc-btn:focus-visible {
+  outline: 2px solid rgba(160,200,255,0.14);
+  outline-offset: 2px;
+}
+
+/* Slightly stronger hover for operator and equals keys */
+.calc-btn--op:hover,
+.calc-btn--equals:hover,
+.calc-btn--clear:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 6px 0 rgba(0,0,0,0.35),
+    0 8px 14px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+.calc-btn--digit:hover,
+.calc-btn--special:hover {
+  box-shadow:
+    0 6px 0 #151225,
+    0 8px 12px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.16);
+}
